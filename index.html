@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login & Signup</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #3f66db, #5a7df0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    width: 800px;
+    height: 500px;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    position: relative;
+}
+
+.form-box {
+    width: 50%;
+    padding: 40px;
+    transition: 0.5s;
+}
+
+h2 {
+    text-align: center;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #1f6fd1;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1554a8;
+}
+
+.switch-btn {
+    background: none;
+    color: #1f6fd1;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.signup {
+    position: absolute;
+    left: 100%;
+}
+
+.container.active .login {
+    transform: translateX(-100%);
+}
+
+.container.active .signup {
+    transform: translateX(-100%);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="container">
+
+    <!-- Login -->
+    <div class="form-box login">
+        <h2>Login</h2>
+        <input type="email" placeholder="Email">
+        <input type="password" placeholder="Password">
+        <button>Login</button>
+        <p>Don't have an account?
+            <button class="switch-btn" onclick="toggleForm()">Signup</button>
+        </p>
+    </div>
+
+    <!-- Signup -->
+    <div class="form-box signup">
+        <h2>Signup</h2>
+        <input type="email" placeholder="Email">
+        <input type="password" placeholder="Create Password">
+        <input type="password" placeholder="Confirm Password">
+        <button>Signup</button>
+        <p>Already have an account?
+            <button class="switch-btn" onclick="toggleForm()">Login</button>
+        </p>
+    </div>
+
+</div>
+
+<script>
+function toggleForm() {
+    document.getElementById("container").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
